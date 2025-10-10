@@ -29,7 +29,6 @@ imageGrayStyle2 = cv2.cvtColor(imagem2, cv2.COLOR_BGR2GRAY)
 #cv2.imshow('MinhaImagem', imageGrayStyle)
 
 #Detectar Olhos
-
 detector_olhos = cv2.CascadeClassifier('C:/Users/gabri/Desktop/ProjetoProcessamentoDeImagem/Images/Cascades/haarcascade_eye.xml')
 
 #Imagem 1

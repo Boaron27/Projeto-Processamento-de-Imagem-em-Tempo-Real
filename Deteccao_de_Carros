@@ -1,0 +1,17 @@
+import cv2
+
+imagem = cv2.imread('C:/Users/gabri/Desktop/ProjetoProcessamentoDeImagem/Images/car.jpg')
+if imagem is None:
+    raise SystemExit(f"Erro: não foi possível carregar a imagem em: {path}")
+
+imageGrayStyle = cv2.cvtColor(imagem, cv2.COLOR_BGR2GRAY)
+
+detect_car =  cv2.CascadeClassifier('C:/Users/gabri/Desktop/ProjetoProcessamentoDeImagem/Images/Cascades/cars.xml')
+
+detection = detect_car.detectMultiScale(imageGrayStyle, scaleFactor=1.03,minNeighbors=5)
+for x,y,w,h in detection:
+   cv2.rectangle(imagem,(x,y),(x + w ,y + h),(0,0,255),2)
+
+cv2.imshow("Carros",imagem)
+cv2.waitKey(0)
+cv2.destroyAllWindows()

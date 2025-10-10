@@ -1,0 +1,18 @@
+import cv2
+
+imagem = cv2.imread('C:/Users/gabri/Desktop/ProjetoProcessamentoDeImagem/Images/people3.jpg')
+if imagem is None:
+    raise SystemExit(f"Erro: não foi possível carregar a imagem em: {path}")
+
+imageGrayStyle = cv2.cvtColor(imagem, cv2.COLOR_BGR2GRAY)
+
+detect_clock =  cv2.CascadeClassifier('C:/Users/gabri/Desktop/ProjetoProcessamentoDeImagem/Images/Cascades/fullbody.xml')
+
+detection = detect_clock.detectMultiScale(imageGrayStyle, scaleFactor=1.05,minNeighbors=5,
+                                          minSize=(50,50))
+for x,y,w,h in detection:
+   cv2.rectangle(imagem,(x,y),(x + w ,y + h),(0,0,255),1)
+
+cv2.imshow("Carros",imagem)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
